@@ -65,10 +65,11 @@ ${moduleCatalog}
 Dacă un element din PDF nu are corespondent clar în catalog, alege cel mai apropiat modul și adaugă un avertisment în "warnings" (în română). Adaugă în "summary" o propoziție scurtă în română despre ce ai extras.`;
 
   const anthropicRequest = {
-    model: 'claude-opus-4-8',
+    model: 'claude-opus-5-5',
     max_tokens: 16000,
     thinking: { type: 'adaptive' },
-    output_config: { format: { type: 'json_schema', schema: OUTPUT_SCHEMA } },
+    // Opus 5.5 are efort implicit "medium"; păstrăm "high" ca la Opus 4.8
+    output_config: { effort: 'high', format: { type: 'json_schema', schema: OUTPUT_SCHEMA } },
     messages: [
       {
         role: 'user',
